@@ -1,0 +1,275 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="theme-color" content="#ffffff">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Encuesta de cabras · Respuestas</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🐐</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../estilos.css">
+<link rel="stylesheet" href="../encuesta-sal/tema.css">
+<style>
+  main { max-width: 1100px; margin: 0 auto; padding: 1.5rem 16px 4rem; }
+  .barra { border-bottom: 2px solid var(--pasto); padding-bottom: 0.9rem; display: flex; justify-content: space-between; align-items: center; gap: 1rem; flex-wrap: wrap; margin-bottom: 1.2rem; }
+  h1 { font-size: clamp(1.6rem, 4vw, 2.2rem); color: var(--tinta); }
+  h2 { font-size: 1.3rem; margin: 2rem 0 0.6rem; }
+  .ayuda { margin: 0 0 0.8rem; }
+  .acceso { max-width: 460px; margin: 3rem auto; background: #ffffff; border: 1px solid var(--linea); border-radius: var(--radio); padding: 1.4rem; }
+  .tarjetas { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 0.8rem; }
+  .tarjeta { background: #ffffff; border: 1px solid var(--linea); border-radius: var(--radio); padding: 1rem; }
+  .tarjeta .n { font-weight: 800; font-size: 2rem; color: var(--pasto); line-height: 1.1; }
+  .tarjeta .t { color: var(--tinta-suave); font-size: 0.95rem; }
+  .graficas { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 1rem; }
+  .grafica { background: #ffffff; border: 1px solid var(--linea); border-radius: var(--radio); padding: 1rem; }
+  .grafica h3 { font-size: 1rem; margin: 0 0 0.2rem; }
+  .grafica .base { font-size: 0.85rem; color: var(--tinta-suave); margin: 0 0 0.7rem; }
+  .fila-barra { margin-bottom: 0.55rem; }
+  .fila-barra .et { display: flex; justify-content: space-between; gap: 0.8rem; font-size: 0.9rem; margin-bottom: 0.2rem; }
+  .fila-barra .et b { font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .pista { height: 10px; background: var(--paja-clara); border-radius: 5px; overflow: hidden; }
+  .pista div { height: 100%; background: var(--pasto); border-radius: 5px; }
+  .abiertas { display: grid; gap: 0.8rem; }
+  .abierta { background: #ffffff; border: 1px solid var(--linea); border-radius: var(--radio); padding: 1rem; }
+  .abierta h3 { font-size: 1rem; margin: 0 0 0.6rem; }
+  .abierta p { margin: 0 0 0.6rem; font-size: 0.95rem; }
+  .abierta p b { color: var(--pasto-hondo); }
+  .tabla-caja { overflow-x: auto; background: #ffffff; border: 1px solid var(--linea); border-radius: var(--radio); }
+  table { border-collapse: collapse; width: 100%; font-size: 0.9rem; }
+  th, td { padding: 0.55rem 0.7rem; border-bottom: 1px solid var(--linea); text-align: left; vertical-align: top; }
+  th { font-size: 0.78rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--pasto); border-bottom: 2px solid var(--pasto); white-space: nowrap; }
+  td { min-width: 120px; }
+  td:first-child { white-space: nowrap; min-width: 0; }
+  .borrar { background: none; border: none; color: var(--alerta); cursor: pointer; text-decoration: underline; font-size: 0.9rem; padding: 0; }
+  .quieto { color: var(--tinta-suave); }
+  .toast { position: fixed; left: 50%; bottom: 1.25rem; transform: translateX(-50%); background: var(--tinta); color: var(--fondo); padding: 0.7rem 1.1rem; border-radius: 10px; font-size: 0.95rem; z-index: 10; max-width: calc(100vw - 32px); }
+</style>
+</head>
+<body>
+<main>
+  <section id="vista-acceso" class="acceso oculto">
+    <h1 style="font-size:1.6rem;margin-bottom:0.8rem">Encuesta de cabras</h1>
+    <div id="aviso-acceso" class="aviso oculto"></div>
+    <p class="ayuda">Si ya entraste a la administración de preguntas en este navegador, recarga esta página y entras directo.</p>
+    <form id="form-acceso">
+      <label class="campo"><span>Tu correo</span><input type="email" id="correo" required></label>
+      <button class="boton" id="btn-acceso" type="submit">Mandarme el enlace para entrar</button>
+    </form>
+  </section>
+
+  <section id="vista-app" class="oculto">
+    <div class="barra">
+      <div>
+        <h1>Encuesta de cabras</h1>
+        <p class="ayuda" style="margin:0.3rem 0 0">Enlace para los Centauros: <a id="enlace" href="./" target="_blank" rel="noopener"></a></p>
+      </div>
+      <div style="display:flex;gap:0.5rem;flex-wrap:wrap">
+        <button class="boton secundario chico" id="recargar" type="button">Actualizar</button>
+        <button class="boton secundario chico" id="csv" type="button">Descargar CSV</button>
+        <button class="boton secundario chico" id="salir" type="button">Salir</button>
+      </div>
+    </div>
+
+    <div class="tarjetas" id="tarjetas"></div>
+
+    <h2>Cómo contestaron</h2>
+    <p class="ayuda">En las preguntas de varias opciones, el porcentaje es sobre las personas que contestaron esa pregunta, así que no suma 100.</p>
+    <div class="graficas" id="graficas"></div>
+
+    <h2>Lo que escribieron</h2>
+    <div class="abiertas" id="abiertas"></div>
+
+    <h2>Todas las respuestas</h2>
+    <div class="tabla-caja"><table id="t-resp"></table></div>
+  </section>
+</main>
+
+<div id="toast" class="toast oculto" role="status"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.118.0/dist/umd/supabase.js"></script>
+<script src="../config.js"></script>
+<script>
+(() => {
+  const sb = supabase.createClient(PR360.url, PR360.clave);
+  const $ = (id) => document.getElementById(id);
+  let filas = [];
+  const fecha = new Intl.DateTimeFormat("es-MX", { day: "numeric", month: "short", hour: "numeric", minute: "2-digit" });
+
+  // Preguntas de opciones, en el orden de la encuesta.
+  const PREGUNTAS = [
+    { c: "vio_sesion", t: "¿Viste la sesión con Antonio?", o: { en_vivo: "En vivo", grabacion: "En la grabación", no: "Todavía no" } },
+    { c: "ideas", t: "Ideas que más les movieron", varias: true, o: {
+      zonas_aridas: "Viene de zonas áridas: cómo come y cuánto camina", materia_seca: "Necesita materia seca; el pasto aguado no alcanza",
+      cercos: "La historia de los cercos", esconde_cria: "La cabra esconde a su cría", parasitos: "Parásitos: FAMACHA y coprologías",
+      mano_obra: "La mano de obra puede costar más de lo que producen", suplementadas_monte: "Suplementadas comen más monte",
+      pasto_vacas: "La cabra hace pasto para las vacas", redileo: "El redileo para abonar", leche_carne: "Números de lechería contra carne" } },
+    { c: "aplicabilidad", t: "¿Qué tanto pudieron llevarlo a su rancho? (1 casi nada, 5 casi todo)", o: { 1: "1", 2: "2", 3: "3", 4: "4", 5: "5" } },
+    { c: "relacion", t: "Relación con las cabras hoy", o: {
+      negocio: "Parte importante del negocio", complemento: "Algunas, como complemento", considerando: "No tiene, lo está considerando",
+      las_deje: "Las tuvo y las dejó", no_interesa: "No tiene y no le interesan" } },
+    { c: "para_que", t: "¿Para qué serían?", varias: true, o: {
+      carne: "Carne o cabrito", leche: "Leche, queso o cajeta", limpiar_monte: "Limpiar monte y hacer pasto para las vacas",
+      rastrojos: "Aprovechar rastrojos", abonar: "Abonar potreros pobres", otro_ingreso: "Otro ingreso con el mismo terreno",
+      pie_cria: "Vender pie de cría", autoconsumo: "Autoconsumo" } },
+    { c: "frenos", t: "Lo que más les frena", varias: true, o: {
+      mano_obra: "Mano de obra", depredadores: "Depredadores", vender: "Dónde y a quién venderlas", cercos: "Cercos",
+      parasitos: "Parásitos", clima: "El clima de su zona", por_donde_empezar: "No sabe por dónde empezar",
+      numeros: "No le dan los números", nada: "Nada le frena" } },
+    { c: "alcance", t: "¿Qué curso les serviría más?", o: { cabras: "Solo cabras", cabras_borregos: "Cabras y borregos", borregos: "Más bien borregos", igual: "Le da igual" } },
+    { c: "temas", t: "Temas que no les podrían faltar", varias: true, o: {
+      vaca_chiquita: "Por qué una cabra no es una vaca chiquita", cercos_aprisco: "Cercos, corrales y aprisco",
+      partos_crias: "Partos y crías", parasitos: "Parásitos sin depender del desparasitante",
+      depredadores_perros: "Depredadores y perros de guarda", suplementacion: "Suplementación y materia seca",
+      monte_pasto: "Limpiar monte y hacer pasto para las vacas", querencia_redileo: "Pastoreo con querencia y redileo",
+      elegir_animales: "Elegir animales", empadre_forraje: "Cuándo empadrar y parir según el forraje",
+      como_empezar: "Cómo empezar", numeros: "Los números", vender: "Dónde y cómo vender" } },
+    { c: "formato", t: "¿Cómo les gustaría tomarlo?", o: { grabado: "Grabado, a su ritmo", grabado_vivo: "Grabado más sesiones en vivo con Antonio", vivo: "Todo en vivo" } },
+    { c: "precio", t: "¿Cuánto pagarían?", o: {
+      menos_3000: "Menos de $3,000 MXN (menos de 150 USD)", "3000_6000": "$3,000 a $6,000 MXN (150 a 300 USD)",
+      "6000_10000": "$6,000 a $10,000 MXN (300 a 500 USD)", "10000_15000": "$10,000 a $15,000 MXN (500 a 750 USD)",
+      mas_15000: "Más de $15,000 MXN (más de 750 USD)" } },
+    { c: "intencion", t: "Si el curso saliera en los próximos meses", o: {
+      lo_tomo: "Lo toma en cuanto abra", me_interesa: "Le interesa, tendría que ver precio y fechas",
+      recomendaria: "No lo tomaría, pero lo recomendaría", no_es_para_mi: "No es para mí" } },
+    { c: "conoce", t: "¿Conocen gente con cabras a quien le serviría?", o: { no: "No", "1_3": "Sí, de 1 a 3", mas_3: "Sí, más de 3" } },
+  ];
+  const ABIERTAS = [
+    ["falto", "¿Qué te faltó?"], ["sobro", "¿Qué te sobró?"], ["no_claro", "¿Qué no te quedó claro?"], ["por_que_dejo", "¿Por qué dejaste las cabras?"],
+  ];
+  const etiqueta = (p, v) => p.o[v] ?? v;
+  const texto = (p, v) => v == null ? "" : (Array.isArray(v) ? v.map((x) => etiqueta(p, x)).join("; ") : etiqueta(p, v));
+
+  function toast(msg) {
+    const t = $("toast"); t.textContent = msg; t.classList.remove("oculto");
+    clearTimeout(toast.t); toast.t = setTimeout(() => t.classList.add("oculto"), 2600);
+  }
+
+  // ---------- Acceso (mismo inicio de sesión que la administración de preguntas) ----------
+  function mostrarAcceso(msg, esError) {
+    $("vista-app").classList.add("oculto");
+    $("vista-acceso").classList.remove("oculto");
+    $("correo").value = $("correo").value || PR360.correoAdmin;
+    if (msg) { const a = $("aviso-acceso"); a.textContent = msg; a.classList.toggle("error", !!esError); a.classList.remove("oculto"); }
+  }
+  $("form-acceso").addEventListener("submit", async (ev) => {
+    ev.preventDefault();
+    const correo = $("correo").value.trim();
+    $("btn-acceso").disabled = true;
+    const { error } = await sb.auth.signInWithOtp({ email: correo, options: { emailRedirectTo: location.href.split("#")[0].split("?")[0] } });
+    $("btn-acceso").disabled = false;
+    if (error) return mostrarAcceso(/rate|seconds|security/i.test(error.message) ? "Ya se mandó un enlace hace poco. Espera un minuto." : "No se pudo mandar el enlace: " + error.message, true);
+    mostrarAcceso(`Te mandamos un enlace a ${correo}. Ábrelo desde este mismo navegador. Si te lleva a la administración de preguntas, vuelve a esta página y recárgala.`);
+  });
+  async function entrar(session) {
+    const correo = (session.user.email || "").toLowerCase();
+    if (correo !== PR360.correoAdmin.toLowerCase()) {
+      await sb.auth.signOut();
+      return mostrarAcceso(`La cuenta ${correo} no es de administrador.`, true);
+    }
+    $("vista-acceso").classList.add("oculto");
+    $("vista-app").classList.remove("oculto");
+    const url = new URL("./", location.href.split("#")[0].split("?")[0]).href;
+    $("enlace").textContent = url; $("enlace").href = url;
+    await cargar();
+  }
+  $("salir").addEventListener("click", async () => { await sb.auth.signOut(); mostrarAcceso("Saliste."); });
+  let dentro = false;
+  sb.auth.onAuthStateChange((ev, s) => { if (s && !dentro) { dentro = true; setTimeout(() => entrar(s), 0); } if (!s) dentro = false; });
+  sb.auth.getSession().then(({ data }) => { if (!data.session) mostrarAcceso(); });
+
+  // ---------- Datos ----------
+  async function cargar() {
+    const { data, error } = await sb.from("encuesta_caprinos").select("*").order("creado", { ascending: false });
+    if (error) return toast("No se pudieron cargar las respuestas.");
+    filas = data || [];
+    pintar();
+  }
+  $("recargar").addEventListener("click", cargar);
+
+  function el(tag, cls, txt) { const e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; }
+
+  function pintar() {
+    // Tarjetas
+    const t = $("tarjetas"); t.innerHTML = "";
+    const vieron = filas.filter((f) => f.vio_sesion !== "no");
+    const prom = vieron.length ? vieron.reduce((s, f) => s + (f.aplicabilidad || 0), 0) / vieron.length : null;
+    const loTomo = filas.filter((f) => f.intencion === "lo_tomo").length;
+    [[filas.length, "respuestas"], [vieron.length, "vieron la sesión"],
+     [prom != null ? prom.toFixed(1) : "—", "qué tanto lo llevaron a su rancho (promedio de 1 a 5)"],
+     [loTomo, "lo tomarían en cuanto abra"]]
+      .forEach(([n, txt]) => { const d = el("div", "tarjeta"); d.append(el("div", "n", n), el("div", "t", txt)); t.append(d); });
+
+    // Gráficas
+    const g = $("graficas"); g.innerHTML = "";
+    PREGUNTAS.forEach((p) => {
+      const conRespuesta = filas.filter((f) => f[p.c] != null && (!Array.isArray(f[p.c]) || f[p.c].length));
+      const conteo = {};
+      Object.keys(p.o).forEach((k) => { conteo[k] = 0; });
+      conRespuesta.forEach((f) => [].concat(f[p.c]).forEach((v) => { conteo[v] = (conteo[v] || 0) + 1; }));
+      const caja = el("div", "grafica");
+      caja.append(el("h3", null, p.t), el("p", "base", `${conRespuesta.length} contestaron`));
+      let orden = Object.entries(conteo);
+      if (p.varias) orden.sort((a, b) => b[1] - a[1]);
+      orden.forEach(([k, n]) => {
+        const pct = conRespuesta.length ? Math.round((n / conRespuesta.length) * 100) : 0;
+        const fila = el("div", "fila-barra");
+        const et = el("div", "et"); et.append(el("span", null, etiqueta(p, k)), el("b", null, `${n} · ${pct}%`));
+        const pista = el("div", "pista"); const barra = el("div"); barra.style.width = pct + "%"; pista.append(barra);
+        fila.append(et, pista); caja.append(fila);
+      });
+      g.append(caja);
+    });
+
+    // Abiertas
+    const a = $("abiertas"); a.innerHTML = "";
+    ABIERTAS.forEach(([c, titulo]) => {
+      const con = filas.filter((f) => f[c]);
+      const caja = el("div", "abierta"); caja.append(el("h3", null, `${titulo} (${con.length})`));
+      if (!con.length) caja.append(el("p", "quieto", "Nadie escribió todavía."));
+      con.forEach((f) => { const p = el("p"); p.append(el("b", null, f.nombre + ": "), document.createTextNode(f[c])); caja.append(p); });
+      a.append(caja);
+    });
+
+    // Tabla
+    const tabla = $("t-resp"); tabla.innerHTML = "";
+    const cols = [["Fecha"], ["Nombre"], ...PREGUNTAS.map((p) => [p.t, p]), ...ABIERTAS.map(([c, tt]) => [tt, c]), [""]];
+    const thead = el("thead"); const trh = el("tr"); cols.forEach(([tt]) => trh.append(el("th", null, tt))); thead.append(trh); tabla.append(thead);
+    const tb = el("tbody");
+    if (!filas.length) { const tr = el("tr"); const td = el("td", "quieto", "Todavía no hay respuestas."); td.colSpan = cols.length; tr.append(td); tb.append(tr); }
+    filas.forEach((f) => {
+      const tr = el("tr");
+      tr.append(el("td", null, fecha.format(new Date(f.creado))), el("td", null, f.nombre));
+      PREGUNTAS.forEach((p) => tr.append(el("td", null, texto(p, f[p.c]))));
+      ABIERTAS.forEach(([c]) => tr.append(el("td", null, f[c] || "")));
+      const td = el("td"); const b = el("button", "borrar", "Borrar"); b.type = "button";
+      b.addEventListener("click", () => borrar(f, b)); td.append(b); tr.append(td);
+      tb.append(tr);
+    });
+    tabla.append(tb);
+  }
+
+  async function borrar(f, b) {
+    if (b.dataset.seguro !== "1") { b.dataset.seguro = "1"; b.textContent = "¿Seguro? Toca otra vez"; setTimeout(() => { b.dataset.seguro = ""; b.textContent = "Borrar"; }, 4000); return; }
+    const { error } = await sb.from("encuesta_caprinos").delete().eq("id", f.id);
+    if (error) return toast("No se pudo borrar.");
+    toast("Respuesta borrada."); cargar();
+  }
+
+  $("csv").addEventListener("click", () => {
+    const esc = (v) => { const s = v == null ? "" : String(v); return /[",\n;]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s; };
+    const cab = ["Fecha", "Nombre", ...PREGUNTAS.map((p) => p.t), ...ABIERTAS.map(([, tt]) => tt)];
+    const lineas = [cab.map(esc).join(",")].concat(filas.map((f) => [
+      new Date(f.creado).toLocaleString("es-MX"), f.nombre,
+      ...PREGUNTAS.map((p) => texto(p, f[p.c])), ...ABIERTAS.map(([c]) => f[c] || ""),
+    ].map(esc).join(",")));
+    const blob = new Blob(["﻿" + lineas.join("\n")], { type: "text/csv;charset=utf-8" });
+    const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = "encuesta-cabras.csv"; a.click();
+    URL.revokeObjectURL(a.href);
+  });
+})();
+</script>
+</body>
+</html>

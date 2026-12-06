@@ -1,0 +1,381 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="theme-color" content="#ffffff">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Cabras en ganadería regenerativa · Solum</title>
+<meta name="robots" content="noindex">
+<meta name="description" content="Encuesta para los Centauros de Solum sobre la sesión con Antonio Tucci y el curso de cabras.">
+<meta property="og:title" content="Cabras en ganadería regenerativa">
+<meta property="og:description" content="Cuéntanos qué te dejó la sesión con Antonio Tucci y cómo quisieras el curso.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🐐</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../estilos.css">
+<link rel="stylesheet" href="../encuesta-sal/tema.css">
+<style>
+  body { font-size: 1.125rem; }
+  main { max-width: 640px; margin: 0 auto; padding: 1.5rem 16px 5rem; }
+  h1 { font-size: clamp(1.6rem, 6.5vw, 2.3rem); }
+  .intro { margin: 0.7rem 0 1.4rem; color: var(--tinta-suave); }
+  .bloque {
+    background: #ffffff; border: 1px solid var(--linea); border-radius: var(--radio);
+    padding: 1.1rem 1.1rem 0.4rem; margin-bottom: 1.1rem;
+  }
+  .bloque h2 { color: var(--pasto); font-size: 1.3rem; margin-bottom: 0.9rem; }
+  .preg { margin-bottom: 1.4rem; }
+  .preg > .enunciado { display: block; font-weight: 700; font-size: 1.05rem; margin-bottom: 0.25rem; }
+  .preg > .indicacion { display: block; font-size: 0.92rem; color: var(--tinta-suave); margin-bottom: 0.55rem; }
+  .opcional { font-weight: 400; color: var(--tinta-suave); font-size: 0.92rem; }
+  .opciones { display: grid; gap: 0.5rem; }
+  .opciones label {
+    display: flex; gap: 0.7rem; align-items: center; padding: 0.75rem 0.85rem; min-height: 48px;
+    border: 1.5px solid var(--linea); border-radius: 10px; background: var(--hoja); cursor: pointer; line-height: 1.3;
+  }
+  .opciones label:has(input:checked) { border-color: var(--pasto); background: var(--pasto-claro); font-weight: 700; }
+  .opciones label:has(input:disabled:not(:checked)) { opacity: 0.45; cursor: not-allowed; }
+  .opciones input { width: 1.25rem; height: 1.25rem; accent-color: var(--pasto); flex: none; }
+  .escala { display: grid; grid-template-columns: repeat(5, 1fr); gap: 0.4rem; }
+  .escala label {
+    display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 56px;
+    border: 1.5px solid var(--linea); border-radius: 10px; background: var(--hoja); cursor: pointer;
+    font-weight: 800; font-size: 1.25rem;
+  }
+  .escala label:has(input:checked) { border-color: var(--pasto); background: var(--pasto); color: #ffffff; }
+  .escala input { position: absolute; opacity: 0; pointer-events: none; }
+  .escala-pie { display: flex; justify-content: space-between; font-size: 0.9rem; color: var(--tinta-suave); margin-top: 0.35rem; }
+  .cuenta { font-size: 0.9rem; color: var(--pasto); font-weight: 700; margin-top: 0.4rem; min-height: 1.3em; }
+  input[type="text"], textarea {
+    width: 100%; padding: 0.75rem 0.85rem; border: 1.5px solid var(--linea); background: var(--hoja); font-size: 1.0625rem; min-height: 48px;
+  }
+  textarea { min-height: 96px; resize: vertical; }
+  .boton.grande { width: 100%; font-size: 1.15rem; min-height: 56px; margin: 0.3rem 0 0; }
+  .gracias { text-align: center; background: var(--pasto-claro); border: 1.5px solid var(--pasto); border-radius: var(--radio); padding: 2rem 1.2rem; }
+  .gracias h2 { font-size: 1.6rem; color: var(--pasto-hondo); margin-bottom: 0.6rem; }
+  .gracias p { color: var(--tinta-suave); margin: 0.3rem 0; }
+  .falta { border-color: var(--alerta) !important; }
+</style>
+</head>
+<body>
+<main>
+  <header class="encabezado">
+    <img src="../encuesta-sal/logo.png" alt="Ganadería Regenerativa" width="360" height="300">
+    <div>
+      <p class="k">Solum · Centauros</p>
+      <h1>Cabras en ganadería regenerativa</h1>
+    </div>
+  </header>
+  <p class="intro">Centauros, gracias por acompañarnos este domingo con Antonio Tucci. La idea es armar con él un curso en línea de cabras en ganadería regenerativa, más completo que lo que alcanzamos a ver en dos horas, y antes de construirlo quiero saber qué te funcionó, qué te faltó y cómo lo quisieras. Si no pudiste entrar, contesta igual, que también hay preguntas para ti. Si algo no te convenció, dímelo tal cual; para eso es esto.</p>
+
+  <form id="form" novalidate>
+    <section class="bloque">
+      <h2>Antes de empezar</h2>
+      <div class="preg" id="p-nombre">
+        <label for="nombre" class="enunciado">¿Cómo te llamas?</label>
+        <input type="text" id="nombre" maxlength="120" autocomplete="name">
+      </div>
+      <div class="preg" id="p-vio">
+        <span class="enunciado">¿Viste la sesión con Antonio?</span>
+        <div class="opciones">
+          <label><input type="radio" name="vio" value="en_vivo"> En vivo</label>
+          <label><input type="radio" name="vio" value="grabacion"> En la grabación</label>
+          <label><input type="radio" name="vio" value="no"> Todavía no</label>
+        </div>
+      </div>
+    </section>
+
+    <section class="bloque oculto" id="b-sesion">
+      <h2>La sesión</h2>
+      <div class="preg" id="p-ideas">
+        <span class="enunciado">¿Qué ideas te movieron más?</span>
+        <span class="indicacion">Elige hasta 2.</span>
+        <div class="opciones" data-max="2" data-grupo="ideas">
+          <label><input type="checkbox" name="ideas" value="zonas_aridas"> Que la cabra viene de zonas áridas, y eso explica cómo come y cuánto camina</label>
+          <label><input type="checkbox" name="ideas" value="materia_seca"> Que necesita materia seca y el pasto verde aguado no le alcanza</label>
+          <label><input type="checkbox" name="ideas" value="cercos"> La historia de los cercos: cinco hilos y al final la malla</label>
+          <label><input type="checkbox" name="ideas" value="esconde_cria"> Que la cabra esconde a su cría, y lo que eso cambia en los partos</label>
+          <label><input type="checkbox" name="ideas" value="parasitos"> Los parásitos y cómo vigilarlos con FAMACHA y coprologías</label>
+          <label><input type="checkbox" name="ideas" value="mano_obra"> Que la mano de obra puede costar más de lo que producen los animales</label>
+          <label><input type="checkbox" name="ideas" value="suplementadas_monte"> Que bien suplementadas comen más monte y limpian mejor</label>
+          <label><input type="checkbox" name="ideas" value="pasto_vacas"> La cabra como herramienta para hacer pasto para las vacas</label>
+          <label><input type="checkbox" name="ideas" value="redileo"> El redileo para abonar potreros</label>
+          <label><input type="checkbox" name="ideas" value="leche_carne"> Los números de la lechería contra los de la carne</label>
+        </div>
+        <div class="cuenta" data-cuenta="ideas"></div>
+      </div>
+      <div class="preg" id="p-aplica">
+        <span class="enunciado">Antonio trabaja en Galicia, en el norte de España. Del 1 al 5, ¿qué tanto pudiste llevar lo que contó a la realidad de tu rancho?</span>
+        <div class="escala">
+          <label><input type="radio" name="aplica" value="1">1</label>
+          <label><input type="radio" name="aplica" value="2">2</label>
+          <label><input type="radio" name="aplica" value="3">3</label>
+          <label><input type="radio" name="aplica" value="4">4</label>
+          <label><input type="radio" name="aplica" value="5">5</label>
+        </div>
+        <div class="escala-pie"><span>1 = casi nada</span><span>5 = casi todo</span></div>
+      </div>
+      <div class="preg">
+        <label for="falto" class="enunciado">¿Qué te faltó? <span class="opcional">(opcional)</span></label>
+        <textarea id="falto" maxlength="2000"></textarea>
+      </div>
+      <div class="preg">
+        <label for="sobro" class="enunciado">¿Qué te sobró? <span class="opcional">(opcional)</span></label>
+        <textarea id="sobro" maxlength="2000"></textarea>
+      </div>
+      <div class="preg">
+        <label for="no_claro" class="enunciado">¿Qué no te quedó claro? <span class="opcional">(opcional)</span></label>
+        <textarea id="no_claro" maxlength="2000"></textarea>
+      </div>
+    </section>
+
+    <section class="bloque">
+      <h2>Tú y las cabras</h2>
+      <div class="preg" id="p-relacion">
+        <span class="enunciado">¿Cuál es tu relación con las cabras hoy?</span>
+        <div class="opciones">
+          <label><input type="radio" name="relacion" value="negocio"> Tengo cabras y son parte importante del negocio</label>
+          <label><input type="radio" name="relacion" value="complemento"> Tengo algunas, como complemento</label>
+          <label><input type="radio" name="relacion" value="considerando"> No tengo, pero lo estoy considerando</label>
+          <label><input type="radio" name="relacion" value="las_deje"> Las tuve y las dejé</label>
+          <label><input type="radio" name="relacion" value="no_interesa"> No tengo y por ahora no me interesan</label>
+        </div>
+      </div>
+      <div class="preg oculto" id="p-dejo">
+        <label for="por_que_dejo" class="enunciado">¿Por qué las dejaste?</label>
+        <textarea id="por_que_dejo" maxlength="2000"></textarea>
+      </div>
+      <div class="preg" id="p-para">
+        <span class="enunciado">Si tienes o tuvieras cabras, ¿para qué serían?</span>
+        <span class="indicacion">Elige todas las que apliquen.</span>
+        <div class="opciones">
+          <label><input type="checkbox" name="para_que" value="carne"> Carne o cabrito</label>
+          <label><input type="checkbox" name="para_que" value="leche"> Leche, queso o cajeta</label>
+          <label><input type="checkbox" name="para_que" value="limpiar_monte"> Limpiar monte y hacer pasto para las vacas</label>
+          <label><input type="checkbox" name="para_que" value="rastrojos"> Aprovechar rastrojos</label>
+          <label><input type="checkbox" name="para_que" value="abonar"> Abonar potreros pobres</label>
+          <label><input type="checkbox" name="para_que" value="otro_ingreso"> Sacarle otro ingreso al mismo terreno</label>
+          <label><input type="checkbox" name="para_que" value="pie_cria"> Vender pie de cría</label>
+          <label><input type="checkbox" name="para_que" value="autoconsumo"> Autoconsumo</label>
+        </div>
+      </div>
+      <div class="preg" id="p-frenos">
+        <span class="enunciado">¿Qué es lo que más te frena, o te frenaría, para meter cabras?</span>
+        <span class="indicacion">Elige hasta 2.</span>
+        <div class="opciones" data-max="2" data-grupo="frenos">
+          <label><input type="checkbox" name="frenos" value="mano_obra"> Mano de obra</label>
+          <label><input type="checkbox" name="frenos" value="depredadores"> Depredadores</label>
+          <label><input type="checkbox" name="frenos" value="vender"> Dónde y a quién venderlas</label>
+          <label><input type="checkbox" name="frenos" value="cercos"> Cercos</label>
+          <label><input type="checkbox" name="frenos" value="parasitos"> Parásitos</label>
+          <label><input type="checkbox" name="frenos" value="clima"> El clima de mi zona (frío, lluvia o humedad)</label>
+          <label><input type="checkbox" name="frenos" value="por_donde_empezar"> No sé por dónde empezar</label>
+          <label><input type="checkbox" name="frenos" value="numeros"> No me dan los números</label>
+          <label><input type="checkbox" name="frenos" value="nada" data-solo="1"> Nada me frena</label>
+        </div>
+        <div class="cuenta" data-cuenta="frenos"></div>
+      </div>
+    </section>
+
+    <section class="bloque">
+      <h2>El curso</h2>
+      <div class="preg" id="p-alcance">
+        <span class="enunciado">¿Qué te serviría más?</span>
+        <div class="opciones">
+          <label><input type="radio" name="alcance" value="cabras"> Un curso solo de cabras</label>
+          <label><input type="radio" name="alcance" value="cabras_borregos"> Uno de cabras y borregos</label>
+          <label><input type="radio" name="alcance" value="borregos"> Más bien de borregos</label>
+          <label><input type="radio" name="alcance" value="igual"> Me da igual</label>
+        </div>
+      </div>
+      <div class="preg" id="p-temas">
+        <span class="enunciado">De estos temas, ¿cuáles no te podrían faltar?</span>
+        <span class="indicacion">Elige hasta 4.</span>
+        <div class="opciones" data-max="4" data-grupo="temas">
+          <label><input type="checkbox" name="temas" value="vaca_chiquita"> Por qué una cabra no es una vaca chiquita: cómo come, cuánto camina y qué necesita</label>
+          <label><input type="checkbox" name="temas" value="cercos_aprisco"> Cercos, corrales y aprisco: qué funciona y qué no</label>
+          <label><input type="checkbox" name="temas" value="partos_crias"> Partos y crías: cómo evitar que se pierdan o que la madre las rechace</label>
+          <label><input type="checkbox" name="temas" value="parasitos"> Parásitos sin depender del desparasitante</label>
+          <label><input type="checkbox" name="temas" value="depredadores_perros"> Depredadores y perros de guarda</label>
+          <label><input type="checkbox" name="temas" value="suplementacion"> Suplementación y materia seca</label>
+          <label><input type="checkbox" name="temas" value="monte_pasto"> Cabras para limpiar monte y hacer pasto para las vacas</label>
+          <label><input type="checkbox" name="temas" value="querencia_redileo"> Pastoreo con querencia y redileo para abonar</label>
+          <label><input type="checkbox" name="temas" value="elegir_animales"> Elegir animales: criollas o de raza, conformación, y cómo aprenden a comer las plantas de tu zona</label>
+          <label><input type="checkbox" name="temas" value="empadre_forraje"> Cuándo empadrar y parir según el forraje</label>
+          <label><input type="checkbox" name="temas" value="como_empezar"> Cómo empezar: con cuántas, cómo hacer la prueba y cómo meterlas a un rancho de vacas</label>
+          <label><input type="checkbox" name="temas" value="numeros"> Los números: mano de obra, carne o leche</label>
+          <label><input type="checkbox" name="temas" value="vender"> Dónde y cómo vender: cabrito, leche, queso, cajeta</label>
+        </div>
+        <div class="cuenta" data-cuenta="temas"></div>
+      </div>
+      <div class="preg" id="p-formato">
+        <span class="enunciado">¿Cómo te gustaría tomarlo?</span>
+        <div class="opciones">
+          <label><input type="radio" name="formato" value="grabado"> Grabado, a mi ritmo</label>
+          <label><input type="radio" name="formato" value="grabado_vivo"> Grabado más sesiones en vivo con Antonio para resolver dudas de tu rancho</label>
+          <label><input type="radio" name="formato" value="vivo"> Todo en vivo</label>
+        </div>
+      </div>
+      <div class="preg" id="p-precio">
+        <span class="enunciado">Imagina un curso completo en línea con los temas que marcaste arriba. ¿Cuánto pagarías?</span>
+        <div class="opciones">
+          <label><input type="radio" name="precio" value="menos_3000"> Menos de $3,000 MXN (menos de 150 USD)</label>
+          <label><input type="radio" name="precio" value="3000_6000"> $3,000 a $6,000 MXN (150 a 300 USD)</label>
+          <label><input type="radio" name="precio" value="6000_10000"> $6,000 a $10,000 MXN (300 a 500 USD)</label>
+          <label><input type="radio" name="precio" value="10000_15000"> $10,000 a $15,000 MXN (500 a 750 USD)</label>
+          <label><input type="radio" name="precio" value="mas_15000"> Más de $15,000 MXN (más de 750 USD)</label>
+        </div>
+      </div>
+      <div class="preg" id="p-intencion">
+        <span class="enunciado">Si el curso saliera en los próximos meses, ¿qué harías?</span>
+        <div class="opciones">
+          <label><input type="radio" name="intencion" value="lo_tomo"> Lo tomo en cuanto abra</label>
+          <label><input type="radio" name="intencion" value="me_interesa"> Me interesa, pero tendría que ver precio y fechas</label>
+          <label><input type="radio" name="intencion" value="recomendaria"> Yo no lo tomaría, pero se lo recomendaría a alguien</label>
+          <label><input type="radio" name="intencion" value="no_es_para_mi"> No es para mí</label>
+        </div>
+      </div>
+      <div class="preg" id="p-conoce">
+        <span class="enunciado">¿Conoces gente que trabaje con cabras y a quien le serviría?</span>
+        <div class="opciones">
+          <label><input type="radio" name="conoce" value="no"> No</label>
+          <label><input type="radio" name="conoce" value="1_3"> Sí, de 1 a 3 personas</label>
+          <label><input type="radio" name="conoce" value="mas_3"> Sí, más de 3</label>
+        </div>
+      </div>
+    </section>
+
+    <div id="aviso" class="aviso error oculto" role="alert"></div>
+    <button class="boton grande" id="enviar" type="submit">Enviar mis respuestas</button>
+  </form>
+
+  <div id="gracias" class="gracias oculto" role="status" tabindex="-1">
+    <h2>¡Gracias!</h2>
+    <p>Gracias por tu tiempo. Con lo que contesten armamos el temario del curso.</p>
+  </div>
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.118.0/dist/umd/supabase.js"></script>
+<script src="../config.js"></script>
+<script>
+(() => {
+  const sb = supabase.createClient(PR360.url, PR360.clave);
+  const $ = (id) => document.getElementById(id);
+  const radio = (n) => (document.querySelector(`input[name="${n}"]:checked`) || {}).value || null;
+  const marcados = (n) => [...document.querySelectorAll(`input[name="${n}"]:checked`)].map((i) => i.value);
+
+  // Límite de "elige hasta N": al llegar al tope se apagan las demás.
+  document.querySelectorAll(".opciones[data-max]").forEach((caja) => {
+    const max = Number(caja.dataset.max), grupo = caja.dataset.grupo;
+    const cuenta = document.querySelector(`[data-cuenta="${grupo}"]`);
+    const cajas = [...caja.querySelectorAll("input")];
+    const actualizar = () => {
+      const solo = cajas.find((i) => i.dataset.solo && i.checked);
+      const n = cajas.filter((i) => i.checked).length;
+      cajas.forEach((i) => {
+        if (solo) i.disabled = i !== solo;
+        else i.disabled = !i.checked && n >= max;
+      });
+      cuenta.textContent = solo ? "" : (n ? `Llevas ${n} de ${max}.` : "");
+    };
+    cajas.forEach((i) => i.addEventListener("change", () => {
+      if (i.dataset.solo && i.checked) cajas.forEach((o) => { if (o !== i) o.checked = false; });
+      actualizar();
+    }));
+  });
+
+  // Quien no vio la sesión se brinca ese bloque.
+  document.querySelectorAll('input[name="vio"]').forEach((r) => r.addEventListener("change", () => {
+    $("b-sesion").classList.toggle("oculto", radio("vio") === "no");
+  }));
+  // "¿Por qué las dejaste?" solo para quien las tuvo y las dejó.
+  document.querySelectorAll('input[name="relacion"]').forEach((r) => r.addEventListener("change", () => {
+    $("p-dejo").classList.toggle("oculto", radio("relacion") !== "las_deje");
+  }));
+
+  // Enter pasa al siguiente campo; solo el botón envía.
+  $("nombre").setAttribute("enterkeyhint", "next");
+  $("form").addEventListener("keydown", (ev) => {
+    if (ev.key === "Enter" && ev.target.tagName === "INPUT") ev.preventDefault();
+  });
+
+  function error(msg, idPregunta) {
+    document.querySelectorAll(".falta").forEach((e) => e.classList.remove("falta"));
+    const a = $("aviso"); a.textContent = msg; a.classList.remove("oculto");
+    if (idPregunta) {
+      const p = $(idPregunta);
+      p.querySelectorAll(".opciones label, .escala label, input[type=text]").forEach((e) => e.classList.add("falta"));
+      p.scrollIntoView({ behavior: "smooth", block: "center" });
+    }
+    return false;
+  }
+  document.addEventListener("change", (ev) => {
+    const p = ev.target.closest(".preg");
+    if (p) p.querySelectorAll(".falta").forEach((e) => e.classList.remove("falta"));
+  });
+  $("nombre").addEventListener("input", () => $("nombre").classList.remove("falta"));
+
+  $("form").addEventListener("submit", async (ev) => {
+    ev.preventDefault();
+    $("aviso").classList.add("oculto");
+    const nombre = $("nombre").value.trim();
+    const vio = radio("vio");
+    if (!nombre) return error("Escribe tu nombre.", "p-nombre");
+    if (!vio) return error("Dinos si viste la sesión con Antonio.", "p-vio");
+
+    const fila = { nombre, vio_sesion: vio };
+    if (vio !== "no") {
+      const ideas = marcados("ideas");
+      const aplica = radio("aplica");
+      if (!ideas.length) return error("Elige al menos una idea que te haya movido.", "p-ideas");
+      if (!aplica) return error("Elige un número del 1 al 5.", "p-aplica");
+      Object.assign(fila, {
+        ideas, aplicabilidad: Number(aplica),
+        falto: $("falto").value.trim() || null,
+        sobro: $("sobro").value.trim() || null,
+        no_claro: $("no_claro").value.trim() || null,
+      });
+    }
+
+    const relacion = radio("relacion");
+    if (!relacion) return error("Dinos cuál es tu relación con las cabras hoy.", "p-relacion");
+    fila.relacion = relacion;
+    if (relacion === "las_deje") fila.por_que_dejo = $("por_que_dejo").value.trim() || null;
+    const para = marcados("para_que"); if (para.length) fila.para_que = para;
+    const frenos = marcados("frenos");
+    if (!frenos.length) return error("Elige qué te frena, o \"Nada me frena\".", "p-frenos");
+    fila.frenos = frenos;
+
+    const pedir = [
+      ["alcance", "p-alcance", "Dinos qué curso te serviría más."],
+      ["formato", "p-formato", "Dinos cómo te gustaría tomar el curso."],
+      ["precio", "p-precio", "Elige cuánto pagarías por el curso."],
+      ["intencion", "p-intencion", "Dinos qué harías si el curso saliera."],
+      ["conoce", "p-conoce", "Dinos si conoces gente que trabaje con cabras."],
+    ];
+    const temas = marcados("temas");
+    if (!radio("alcance")) return error(pedir[0][2], pedir[0][1]);
+    if (!temas.length) return error("Elige al menos un tema que no te podría faltar.", "p-temas");
+    fila.temas = temas;
+    for (const [n, id, msg] of pedir) {
+      const v = radio(n);
+      if (!v) return error(msg, id);
+      fila[n] = v;
+    }
+
+    $("enviar").disabled = true; $("enviar").textContent = "Enviando…";
+    const { error: e } = await sb.from("encuesta_caprinos").insert(fila);
+    $("enviar").disabled = false; $("enviar").textContent = "Enviar mis respuestas";
+    if (e) return error("No se pudo enviar. Revisa tu conexión e inténtalo otra vez.");
+
+    $("form").classList.add("oculto");
+    document.querySelector(".intro").classList.add("oculto");
+    const g = $("gracias"); g.classList.remove("oculto"); g.focus();
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  });
+})();
+</script>
+</body>
+</html>

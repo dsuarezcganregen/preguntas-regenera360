@@ -9,6 +9,9 @@ Página para que los alumnos de cada clase de Regenera360 dejen sus preguntas y 
 - **Encuesta de precios de sal (Jauría):** `https://dsuarezcganregen.github.io/preguntas-regenera360/encuesta-sal/`
 - **Respuestas de la encuesta:** `https://dsuarezcganregen.github.io/preguntas-regenera360/encuesta-sal/admin.html`
 
+- **Encuesta de cabras (Centauros de Solum):** `https://dsuarezcganregen.github.io/preguntas-regenera360/encuesta-caprinos/`
+- **Respuestas de la encuesta de cabras:** `https://dsuarezcganregen.github.io/preguntas-regenera360/encuesta-caprinos/admin.html`
+
 ## Cómo funciona
 
 - Cada clase tiene su enlace, fecha de apertura y fecha de cierre. Antes de abrir, el enlace muestra cuándo abre; después de cerrar, queda en solo lectura.
@@ -21,6 +24,10 @@ Página para que los alumnos de cada clase de Regenera360 dejen sus preguntas y 
 ## Encuesta de precios de sal
 
 Para el taller Saladero Inteligente. Cada ganadero de la Jauría Regenerativa deja su país, la moneda en que paga, cómo da la sal, el precio y el tamaño del costal de su sal mineral y de su sal marina, y dónde las compra. Al enviar, la página le dice cuántas veces más le cuesta el kilo de mineral que el de sal marina. Las respuestas van a la tabla `encuesta_sal`: cualquiera puede responder, solo daniel@ganaderiaregenerativa.com las ve. En la administración salen las medianas por país y se descargan en CSV.
+
+## Encuesta de cabras
+
+Para validar con los Centauros de Solum el curso en línea de cabras con Antonio Tucci, después de la sesión del 6 de diciembre de 2026. Pide nombre, si vieron la sesión (quien no la vio se brinca ese bloque), qué ideas les movieron, qué tanto lo llevan a su rancho, su relación con las cabras, qué les frena, qué curso y qué temas quieren, formato, precio y qué harían si sale. Las respuestas van a la tabla `encuesta_caprinos`: cualquiera puede responder, solo daniel@ganaderiaregenerativa.com las ve. En la administración salen los conteos por pregunta, lo que escribieron y la descarga en CSV.
 
 ## Tareas automáticas
 
