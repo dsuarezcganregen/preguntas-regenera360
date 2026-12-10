@@ -1,0 +1,421 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="theme-color" content="#ffffff">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>El punto del pasto · ¿Qué te pareció?</title>
+<meta name="robots" content="noindex">
+<meta name="description" content="Encuesta de salida del taller El punto del pasto.">
+<meta property="og:title" content="El punto del pasto · ¿Qué te pareció?">
+<meta property="og:description" content="Cuéntanos qué funcionó y qué no del taller. Te toma unos cinco minutos.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌱</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../estilos.css">
+<link rel="stylesheet" href="../encuesta-sal/tema.css">
+<style>
+  body { font-size: 1.125rem; }
+  main { max-width: 640px; margin: 0 auto; padding: 1.5rem 16px 5rem; }
+  h1 { font-size: clamp(1.6rem, 6.5vw, 2.3rem); }
+  .intro { margin: 0.7rem 0 1.4rem; color: var(--tinta-suave); }
+  .bloque {
+    background: #ffffff; border: 1px solid var(--linea); border-radius: var(--radio);
+    padding: 1.1rem 1.1rem 0.4rem; margin-bottom: 1.1rem;
+  }
+  .bloque h2 { color: var(--pasto); font-size: 1.3rem; margin-bottom: 0.9rem; }
+  .preg { margin-bottom: 1.4rem; }
+  .preg > .enunciado { display: block; font-weight: 700; font-size: 1.05rem; margin-bottom: 0.25rem; }
+  .preg > .indicacion { display: block; font-size: 0.92rem; color: var(--tinta-suave); margin-bottom: 0.55rem; }
+  .opcional { font-weight: 400; color: var(--tinta-suave); font-size: 0.92rem; }
+  .opciones { display: grid; gap: 0.5rem; }
+  .opciones label {
+    display: flex; gap: 0.7rem; align-items: center; padding: 0.75rem 0.85rem; min-height: 48px;
+    border: 1.5px solid var(--linea); border-radius: 10px; background: var(--hoja); cursor: pointer; line-height: 1.3;
+  }
+  .opciones label:has(input:checked) { border-color: var(--pasto); background: var(--pasto-claro); font-weight: 700; }
+  .opciones label:has(input:disabled:not(:checked)) { opacity: 0.45; cursor: not-allowed; }
+  .opciones input { width: 1.25rem; height: 1.25rem; accent-color: var(--pasto); flex: none; }
+  .escala { display: grid; grid-template-columns: repeat(5, 1fr); gap: 0.4rem; }
+  .escala label {
+    display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 56px;
+    border: 1.5px solid var(--linea); border-radius: 10px; background: var(--hoja); cursor: pointer;
+    font-weight: 800; font-size: 1.25rem;
+  }
+  .escala label:has(input:checked) { border-color: var(--pasto); background: var(--pasto); color: #ffffff; }
+  .escala input { position: absolute; opacity: 0; pointer-events: none; }
+  .escala-pie { display: flex; justify-content: space-between; font-size: 0.9rem; color: var(--tinta-suave); margin-top: 0.35rem; }
+  .cuenta { font-size: 0.9rem; color: var(--pasto); font-weight: 700; margin-top: 0.4rem; min-height: 1.3em; }
+  input[type="text"], textarea {
+    width: 100%; padding: 0.75rem 0.85rem; border: 1.5px solid var(--linea); background: var(--hoja); font-size: 1.0625rem; min-height: 48px;
+  }
+  textarea { min-height: 96px; resize: vertical; }
+  .boton.grande { width: 100%; font-size: 1.15rem; min-height: 56px; margin: 0.3rem 0 0; }
+  .gracias { text-align: center; background: var(--pasto-claro); border: 1.5px solid var(--pasto); border-radius: var(--radio); padding: 2rem 1.2rem; }
+  .gracias h2 { font-size: 1.6rem; color: var(--pasto-hondo); margin-bottom: 0.6rem; }
+  .gracias p { color: var(--tinta-suave); margin: 0.3rem 0; }
+  .falta { border-color: var(--alerta) !important; }
+</style>
+</head>
+<body>
+<main>
+  <header class="encabezado">
+    <img src="logo.png" alt="El punto del pasto" width="312" height="360">
+    <div>
+      <p class="k">Taller en vivo · 10 de diciembre</p>
+      <h1>¿Qué te pareció El punto del pasto?</h1>
+    </div>
+  </header>
+  <p class="intro">Gracias por acompañarme en el taller. Es la primera vez que lo doy y quiero saber qué funcionó y qué no, desde las diapositivas hasta cómo te llegó el enlace de Zoom. Te toma unos cinco minutos. Si algo no te gustó, dímelo tal cual; para eso es esto.</p>
+
+  <form id="form" novalidate>
+    <section class="bloque">
+      <h2>El taller en general</h2>
+      <div class="preg">
+        <label for="nombre" class="enunciado">¿Cómo te llamas? <span class="opcional">(opcional)</span></label>
+        <input type="text" id="nombre" maxlength="120" autocomplete="name">
+      </div>
+      <div class="preg" id="p-general">
+        <span class="enunciado">Del 1 al 5, ¿qué te pareció el taller?</span>
+        <div class="escala">
+          <label><input type="radio" name="general" value="1">1</label>
+          <label><input type="radio" name="general" value="2">2</label>
+          <label><input type="radio" name="general" value="3">3</label>
+          <label><input type="radio" name="general" value="4">4</label>
+          <label><input type="radio" name="general" value="5">5</label>
+        </div>
+        <div class="escala-pie"><span>1 = malo</span><span>5 = muy bueno</span></div>
+      </div>
+      <div class="preg" id="p-valio">
+        <span class="enunciado">Para lo que pagaste, el taller…</span>
+        <div class="opciones">
+          <label><input type="radio" name="valio" value="mas"> Valió más de lo que costó</label>
+          <label><input type="radio" name="valio" value="justo"> Valió lo que costó</label>
+          <label><input type="radio" name="valio" value="menos"> Valió menos de lo que costó</label>
+        </div>
+      </div>
+      <div class="preg" id="p-recomendaria">
+        <span class="enunciado">¿Se lo recomendarías a otro ganadero?</span>
+        <div class="opciones">
+          <label><input type="radio" name="recomendaria" value="ya_lo_hago"> Sí, y ya tengo en mente a quién</label>
+          <label><input type="radio" name="recomendaria" value="si"> Sí</label>
+          <label><input type="radio" name="recomendaria" value="tal_vez"> Tal vez</label>
+          <label><input type="radio" name="recomendaria" value="no"> No</label>
+        </div>
+      </div>
+    </section>
+
+    <section class="bloque">
+      <h2>El tema</h2>
+      <div class="preg" id="p-claridad">
+        <span class="enunciado">Del 1 al 5, ¿qué tan claro te quedó cómo reconocer el punto óptimo del pasto?</span>
+        <div class="escala">
+          <label><input type="radio" name="claridad" value="1">1</label>
+          <label><input type="radio" name="claridad" value="2">2</label>
+          <label><input type="radio" name="claridad" value="3">3</label>
+          <label><input type="radio" name="claridad" value="4">4</label>
+          <label><input type="radio" name="claridad" value="5">5</label>
+        </div>
+        <div class="escala-pie"><span>1 = nada claro</span><span>5 = muy claro</span></div>
+      </div>
+      <div class="preg" id="p-aplica">
+        <span class="enunciado">Del 1 al 5, ¿qué tanto puedes llevar lo que vimos a tu rancho?</span>
+        <div class="escala">
+          <label><input type="radio" name="aplica" value="1">1</label>
+          <label><input type="radio" name="aplica" value="2">2</label>
+          <label><input type="radio" name="aplica" value="3">3</label>
+          <label><input type="radio" name="aplica" value="4">4</label>
+          <label><input type="radio" name="aplica" value="5">5</label>
+        </div>
+        <div class="escala-pie"><span>1 = casi nada</span><span>5 = casi todo</span></div>
+      </div>
+      <div class="preg" id="p-partes">
+        <span class="enunciado">¿Qué parte te sirvió más?</span>
+        <span class="indicacion">Elige hasta 3.</span>
+        <div class="opciones" data-max="3" data-grupo="partes">
+          <label><input type="checkbox" name="partes" value="planta"> Cómo funciona la planta: la raíz como despensa que guarda, gasta y vuelve a llenar</label>
+          <label><input type="checkbox" name="partes" value="factores"> Por qué no hay días fijos de descanso</label>
+          <label><input type="checkbox" name="partes" value="curvas"> Las dos curvas: la del pasto y la de la raíz</label>
+          <label><input type="checkbox" name="partes" value="tiempo"> Que el sobrepastoreo es asunto de tiempo y no de cantidad de animales</label>
+          <label><input type="checkbox" name="partes" value="leyes"> Las cuatro leyes de Voisin</label>
+          <label><input type="checkbox" name="partes" value="calidad"> Fibra, proteína y cantidad, y para qué animal es el pasto de calidad</label>
+          <label><input type="checkbox" name="partes" value="senales"> Las señales del punto por tipo de pasto, con las fotos</label>
+          <label><input type="checkbox" name="partes" value="maqueta"> La maqueta para entrenar el ojo</label>
+        </div>
+        <div class="cuenta" data-cuenta="partes"></div>
+      </div>
+      <div class="preg" id="p-nivel">
+        <span class="enunciado">El nivel del contenido fue…</span>
+        <div class="opciones">
+          <label><input type="radio" name="nivel" value="basico"> Muy básico, ya lo sabía casi todo</label>
+          <label><input type="radio" name="nivel" value="justo"> Justo para mí</label>
+          <label><input type="radio" name="nivel" value="tecnico"> Muy técnico, me costó seguirlo</label>
+        </div>
+      </div>
+      <div class="preg">
+        <label for="falto" class="enunciado">¿Qué te faltó? <span class="opcional">(opcional)</span></label>
+        <textarea id="falto" maxlength="2000"></textarea>
+      </div>
+      <div class="preg">
+        <label for="sobro" class="enunciado">¿Qué te sobró? <span class="opcional">(opcional)</span></label>
+        <textarea id="sobro" maxlength="2000"></textarea>
+      </div>
+      <div class="preg">
+        <label for="no_claro" class="enunciado">¿Qué no te quedó claro? <span class="opcional">(opcional)</span></label>
+        <textarea id="no_claro" maxlength="2000"></textarea>
+      </div>
+    </section>
+
+    <section class="bloque">
+      <h2>La presentación</h2>
+      <div class="preg" id="p-diapositivas">
+        <span class="enunciado">Del 1 al 5, ¿qué te parecieron las diapositivas (fotos, dibujos y gráficas)?</span>
+        <div class="escala">
+          <label><input type="radio" name="diapositivas" value="1">1</label>
+          <label><input type="radio" name="diapositivas" value="2">2</label>
+          <label><input type="radio" name="diapositivas" value="3">3</label>
+          <label><input type="radio" name="diapositivas" value="4">4</label>
+          <label><input type="radio" name="diapositivas" value="5">5</label>
+        </div>
+        <div class="escala-pie"><span>1 = malas</span><span>5 = muy buenas</span></div>
+      </div>
+      <div class="preg" id="p-explicacion">
+        <span class="enunciado">Del 1 al 5, ¿qué tal expliqué?</span>
+        <div class="escala">
+          <label><input type="radio" name="explicacion" value="1">1</label>
+          <label><input type="radio" name="explicacion" value="2">2</label>
+          <label><input type="radio" name="explicacion" value="3">3</label>
+          <label><input type="radio" name="explicacion" value="4">4</label>
+          <label><input type="radio" name="explicacion" value="5">5</label>
+        </div>
+        <div class="escala-pie"><span>1 = no me di a entender</span><span>5 = muy claro</span></div>
+      </div>
+      <div class="preg" id="p-duracion">
+        <span class="enunciado">La duración del taller fue…</span>
+        <div class="opciones">
+          <label><input type="radio" name="duracion" value="corto"> Muy corta, me quedé con ganas</label>
+          <label><input type="radio" name="duracion" value="justo"> Justa</label>
+          <label><input type="radio" name="duracion" value="largo"> Muy larga</label>
+        </div>
+      </div>
+      <div class="preg" id="p-ritmo">
+        <span class="enunciado">El ritmo fue…</span>
+        <div class="opciones">
+          <label><input type="radio" name="ritmo" value="rapido"> Muy rápido</label>
+          <label><input type="radio" name="ritmo" value="bien"> Bien</label>
+          <label><input type="radio" name="ritmo" value="lento"> Muy lento</label>
+        </div>
+      </div>
+      <div class="preg" id="p-preguntas">
+        <span class="enunciado">El tiempo para preguntas…</span>
+        <div class="opciones">
+          <label><input type="radio" name="preguntas" value="suficiente"> Me alcanzó</label>
+          <label><input type="radio" name="preguntas" value="falto"> Me quedé con preguntas</label>
+          <label><input type="radio" name="preguntas" value="no_use"> No pregunté nada</label>
+        </div>
+      </div>
+      <div class="preg" id="p-audio">
+        <span class="enunciado">¿Cómo se vio y se escuchó?</span>
+        <div class="opciones">
+          <label><input type="radio" name="audio_video" value="bien"> Bien todo el tiempo</label>
+          <label><input type="radio" name="audio_video" value="fallas_chicas"> Con fallas pequeñas que no me estorbaron</label>
+          <label><input type="radio" name="audio_video" value="fallas_grandes"> Con fallas que me hicieron perder partes</label>
+        </div>
+      </div>
+    </section>
+
+    <section class="bloque">
+      <h2>Inscripción y avisos</h2>
+      <div class="preg">
+        <span class="enunciado">¿Cómo te enteraste del taller? <span class="opcional">(opcional)</span></span>
+        <span class="indicacion">Elige todas las que apliquen.</span>
+        <div class="opciones">
+          <label><input type="checkbox" name="como_se_entero" value="correo"> Por correo</label>
+          <label><input type="checkbox" name="como_se_entero" value="whatsapp"> Por WhatsApp</label>
+          <label><input type="checkbox" name="como_se_entero" value="redes"> Por redes sociales</label>
+          <label><input type="checkbox" name="como_se_entero" value="recomendacion"> Me lo recomendaron</label>
+          <label><input type="checkbox" name="como_se_entero" value="otro"> De otra forma</label>
+        </div>
+      </div>
+      <div class="preg" id="p-pago">
+        <span class="enunciado">¿Qué tal te fue al pagar?</span>
+        <div class="opciones">
+          <label><input type="radio" name="pago" value="facil"> Fácil, a la primera</label>
+          <label><input type="radio" name="pago" value="costo"> Pude, pero me costó trabajo</label>
+          <label><input type="radio" name="pago" value="problemas"> Tuve problemas (rechazos, métodos de pago, moneda)</label>
+        </div>
+      </div>
+      <div class="preg" id="p-enlace">
+        <span class="enunciado">¿Te llegó a tiempo el enlace de Zoom?</span>
+        <div class="opciones">
+          <label><input type="radio" name="enlace_zoom" value="a_tiempo"> Sí, sin problema</label>
+          <label><input type="radio" name="enlace_zoom" value="tarde"> Me llegó tarde o tuve que buscarlo</label>
+          <label><input type="radio" name="enlace_zoom" value="no_llego"> No me llegó, entré de otra forma</label>
+        </div>
+      </div>
+      <div class="preg" id="p-horario">
+        <span class="enunciado">¿Te acomodó el horario?</span>
+        <div class="opciones">
+          <label><input type="radio" name="horario" value="bien"> Sí</label>
+          <label><input type="radio" name="horario" value="otro"> Preferiría otro</label>
+        </div>
+      </div>
+      <div class="preg oculto" id="p-horario-sug">
+        <label for="horario_sugerido" class="enunciado">¿Qué día y hora te quedaría mejor? <span class="opcional">(opcional)</span></label>
+        <input type="text" id="horario_sugerido" maxlength="200">
+      </div>
+      <div class="preg">
+        <label for="logistica" class="enunciado">¿Algo de la inscripción, el pago o los avisos que debamos arreglar? <span class="opcional">(opcional)</span></label>
+        <textarea id="logistica" maxlength="2000"></textarea>
+      </div>
+    </section>
+
+    <section class="bloque">
+      <h2>Lo que sigue</h2>
+      <div class="preg">
+        <span class="enunciado">¿Sobre qué te gustaría el próximo taller? <span class="opcional">(opcional)</span></span>
+        <span class="indicacion">Elige hasta 3.</span>
+        <div class="opciones" data-max="3" data-grupo="temas">
+          <label><input type="checkbox" name="temas_futuros" value="pasto_pasado"> El pasto pasado: cómo aprovecharlo con suplementación</label>
+          <label><input type="checkbox" name="temas_futuros" value="planear_pastoreo"> Cómo planear el pastoreo de todo el año</label>
+          <label><input type="checkbox" name="temas_futuros" value="sal"> La sal: cómo darla y cuánto gastar</label>
+          <label><input type="checkbox" name="temas_futuros" value="vaca"> Cómo escoger la vaca que se adapta a tu rancho</label>
+          <label><input type="checkbox" name="temas_futuros" value="partos"> Cuándo parir según el pasto de tu zona</label>
+          <label><input type="checkbox" name="temas_futuros" value="improductivos"> Cómo identificar a los animales improductivos</label>
+          <label><input type="checkbox" name="temas_futuros" value="cercos_agua"> Cercos eléctricos y aguajes</label>
+        </div>
+        <div class="cuenta" data-cuenta="temas"></div>
+      </div>
+      <div class="preg" id="p-formato">
+        <span class="enunciado">Para el próximo taller, ¿cómo lo preferirías?</span>
+        <div class="opciones">
+          <label><input type="radio" name="formato_futuro" value="vivo"> En vivo, como este</label>
+          <label><input type="radio" name="formato_futuro" value="vivo_grabacion"> En vivo, y que después me quede la grabación</label>
+          <label><input type="radio" name="formato_futuro" value="grabado"> Grabado, para verlo a mi ritmo</label>
+        </div>
+      </div>
+      <div class="preg">
+        <label for="testimonio" class="enunciado">Si quieres, déjame unas palabras sobre el taller para compartirlas con otros ganaderos <span class="opcional">(opcional)</span></label>
+        <textarea id="testimonio" maxlength="2000"></textarea>
+        <div class="opciones" style="margin-top:0.5rem">
+          <label><input type="checkbox" id="permiso"> Puedes publicarlo con mi nombre</label>
+        </div>
+      </div>
+    </section>
+
+    <div id="aviso" class="aviso error oculto" role="alert"></div>
+    <button class="boton grande" id="enviar" type="submit">Enviar mis respuestas</button>
+  </form>
+
+  <div id="gracias" class="gracias oculto" role="status" tabindex="-1">
+    <h2>¡Gracias!</h2>
+    <p>Con lo que me cuentes armo mejor el próximo taller.</p>
+    <p>El pasto no se muere de hambre. Se muere de prisa.</p>
+  </div>
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.118.0/dist/umd/supabase.js"></script>
+<script src="../config.js"></script>
+<script>
+(() => {
+  const sb = supabase.createClient(PR360.url, PR360.clave);
+  const $ = (id) => document.getElementById(id);
+  const radio = (n) => (document.querySelector(`input[name="${n}"]:checked`) || {}).value || null;
+  const marcados = (n) => [...document.querySelectorAll(`input[name="${n}"]:checked`)].map((i) => i.value);
+  const texto = (id) => $(id).value.trim() || null;
+
+  // Límite de "elige hasta N": al llegar al tope se apagan las demás.
+  document.querySelectorAll(".opciones[data-max]").forEach((caja) => {
+    const max = Number(caja.dataset.max), grupo = caja.dataset.grupo;
+    const cuenta = document.querySelector(`[data-cuenta="${grupo}"]`);
+    const cajas = [...caja.querySelectorAll("input")];
+    const actualizar = () => {
+      const n = cajas.filter((i) => i.checked).length;
+      cajas.forEach((i) => { i.disabled = !i.checked && n >= max; });
+      cuenta.textContent = n ? `Llevas ${n} de ${max}.` : "";
+    };
+    cajas.forEach((i) => i.addEventListener("change", actualizar));
+  });
+
+  // "¿Qué día y hora?" solo para quien prefiere otro horario.
+  document.querySelectorAll('input[name="horario"]').forEach((r) => r.addEventListener("change", () => {
+    $("p-horario-sug").classList.toggle("oculto", radio("horario") !== "otro");
+  }));
+
+  // Enter pasa al siguiente campo; solo el botón envía.
+  $("form").addEventListener("keydown", (ev) => {
+    if (ev.key === "Enter" && ev.target.tagName === "INPUT") ev.preventDefault();
+  });
+
+  function error(msg, idPregunta) {
+    document.querySelectorAll(".falta").forEach((e) => e.classList.remove("falta"));
+    const a = $("aviso"); a.textContent = msg; a.classList.remove("oculto");
+    if (idPregunta) {
+      const p = $(idPregunta);
+      p.querySelectorAll(".opciones label, .escala label").forEach((e) => e.classList.add("falta"));
+      p.scrollIntoView({ behavior: "smooth", block: "center" });
+    }
+    return false;
+  }
+  document.addEventListener("change", (ev) => {
+    const p = ev.target.closest(".preg");
+    if (p) p.querySelectorAll(".falta").forEach((e) => e.classList.remove("falta"));
+  });
+
+  // Preguntas obligatorias de una sola respuesta, en el orden de la página.
+  const OBLIGATORIAS = [
+    ["general", "p-general", "Califica el taller del 1 al 5."],
+    ["valio", "p-valio", "Dime si el taller valió lo que pagaste."],
+    ["recomendaria", "p-recomendaria", "Dime si se lo recomendarías a otro ganadero."],
+    ["claridad", "p-claridad", "Dime del 1 al 5 qué tan claro te quedó el punto óptimo."],
+    ["aplica", "p-aplica", "Dime del 1 al 5 qué tanto lo puedes llevar a tu rancho."],
+    ["partes", "p-partes", "Elige al menos una parte que te haya servido.", true],
+    ["nivel", "p-nivel", "Dime qué te pareció el nivel del contenido."],
+    ["diapositivas", "p-diapositivas", "Califica las diapositivas del 1 al 5."],
+    ["explicacion", "p-explicacion", "Califica del 1 al 5 qué tal expliqué."],
+    ["duracion", "p-duracion", "Dime qué te pareció la duración."],
+    ["ritmo", "p-ritmo", "Dime qué te pareció el ritmo."],
+    ["preguntas", "p-preguntas", "Dime qué tal el tiempo para preguntas."],
+    ["audio_video", "p-audio", "Dime cómo se vio y se escuchó."],
+    ["pago", "p-pago", "Dime qué tal te fue al pagar."],
+    ["enlace_zoom", "p-enlace", "Dime si te llegó a tiempo el enlace de Zoom."],
+    ["horario", "p-horario", "Dime si te acomodó el horario."],
+    ["formato_futuro", "p-formato", "Dime cómo preferirías el próximo taller."],
+  ];
+  const NUMEROS = ["general", "claridad", "aplica", "diapositivas", "explicacion"];
+
+  $("form").addEventListener("submit", async (ev) => {
+    ev.preventDefault();
+    $("aviso").classList.add("oculto");
+    const fila = { nombre: texto("nombre") };
+    for (const [n, id, msg, varias] of OBLIGATORIAS) {
+      const v = varias ? marcados(n) : radio(n);
+      if (varias ? !v.length : !v) return error(msg, id);
+      fila[n === "partes" ? "partes_utiles" : n] = NUMEROS.includes(n) ? Number(v) : v;
+    }
+    Object.assign(fila, {
+      falto: texto("falto"), sobro: texto("sobro"), no_claro: texto("no_claro"),
+      como_se_entero: marcados("como_se_entero").length ? marcados("como_se_entero") : null,
+      horario_sugerido: fila.horario === "otro" ? texto("horario_sugerido") : null,
+      logistica: texto("logistica"),
+      temas_futuros: marcados("temas_futuros").length ? marcados("temas_futuros") : null,
+      testimonio: texto("testimonio"),
+      permiso_publicar: $("permiso").checked && !!texto("testimonio"),
+    });
+
+    $("enviar").disabled = true; $("enviar").textContent = "Enviando…";
+    const { error: e } = await sb.from("encuesta_punto_pasto").insert(fila);
+    $("enviar").disabled = false; $("enviar").textContent = "Enviar mis respuestas";
+    if (e) return error("No se pudo enviar. Revisa tu conexión e inténtalo otra vez.");
+
+    $("form").classList.add("oculto");
+    document.querySelector(".intro").classList.add("oculto");
+    const g = $("gracias"); g.classList.remove("oculto"); g.focus();
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  });
+})();
+</script>
+</body>
+</html>

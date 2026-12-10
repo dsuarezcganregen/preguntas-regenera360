@@ -12,6 +12,9 @@ Página para que los alumnos de cada clase de Regenera360 dejen sus preguntas y 
 - **Encuesta de cabras (Centauros de Solum):** `https://dsuarezcganregen.github.io/preguntas-regenera360/encuesta-caprinos/`
 - **Respuestas de la encuesta de cabras:** `https://dsuarezcganregen.github.io/preguntas-regenera360/encuesta-caprinos/admin.html`
 
+- **Encuesta de salida de El punto del pasto:** `https://dsuarezcganregen.github.io/preguntas-regenera360/encuesta-punto-pasto/`
+- **Respuestas de El punto del pasto:** `https://dsuarezcganregen.github.io/preguntas-regenera360/encuesta-punto-pasto/admin.html`
+
 ## Cómo funciona
 
 - Cada clase tiene su enlace, fecha de apertura y fecha de cierre. Antes de abrir, el enlace muestra cuándo abre; después de cerrar, queda en solo lectura.
@@ -28,6 +31,10 @@ Para el taller Saladero Inteligente. Cada ganadero de la Jauría Regenerativa de
 ## Encuesta de cabras
 
 Para validar con los Centauros de Solum el curso en línea de cabras con Antonio Tucci, después de la sesión del 6 de diciembre de 2026. Pide nombre, si vieron la sesión (quien no la vio se brinca ese bloque), qué ideas les movieron, qué tanto lo llevan a su rancho, su relación con las cabras, qué les frena, qué curso y qué temas quieren, formato, precio y qué harían si sale. Las respuestas van a la tabla `encuesta_caprinos`: cualquiera puede responder, solo daniel@ganaderiaregenerativa.com las ve. En la administración salen los conteos por pregunta, lo que escribieron y la descarga en CSV.
+
+## Encuesta de salida de El punto del pasto
+
+Para los inscritos del taller en vivo del 10 de diciembre de 2026. Califica el taller, el tema, la presentación (diapositivas, explicación, duración, ritmo, preguntas, audio y video), la inscripción y los avisos (pago, enlace de Zoom, horario) y lo que quieren para el próximo taller, con espacio para un testimonio y permiso para publicarlo. El nombre es opcional. Las respuestas van a la tabla `encuesta_punto_pasto`: cualquiera puede responder, solo daniel@ganaderiaregenerativa.com las ve. En la administración salen los conteos por pregunta, lo que escribieron y la descarga en CSV.
 
 ## Tareas automáticas
 
